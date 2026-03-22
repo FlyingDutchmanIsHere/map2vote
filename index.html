@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Map2Vote — Interactive map builder for Tamil Nadu Elections 2026"/>
+  <title>Map2Vote — TN Elections 2026</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="logo-mark">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+          <path d="M16 5 L27 10 L27 22 L16 27 L5 22 L5 10 Z" fill="none" stroke="white" stroke-width="1.5"/>
+          <circle cx="16" cy="14" r="3" fill="white"/>
+          <path d="M16 17 L16 24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Map2Vote</span>
+        <span class="brand-sub">TN Elections 2026</span>
+      </div>
+    </div>
+
+    <nav class="app-nav" role="navigation">
+      <button class="nav-btn active" data-nav="popular">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Popular
+      </button>
+      <button class="nav-btn" data-nav="byom">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        Build Your Map
+      </button>
+      <button class="nav-btn" data-nav="mymaps">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        My Maps
+        <span class="nav-badge" id="myMapsBadge" hidden>0</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-icon" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a href="https://github.com/yourusername/map2vote" class="btn-icon" title="GitHub"
+         target="_blank" rel="noopener" id="githubLink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- POPULAR -->
+    <section id="popularSection" class="module-section" role="main">
+      <div class="module-header">
+        <div class="module-title-block">
+          <h1 class="module-title">Popular Maps</h1>
+          <p class="module-desc">Explore pre-built maps and community contributions for TN Elections 2026</p>
+        </div>
+        <div class="search-pane">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="mapSearch" placeholder="Search maps by title, tag, district…" class="search-input" autocomplete="off"/>
+          <kbd class="search-hint">⌘K</kbd>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="Elections">Elections</button>
+        <button class="filter-chip" data-filter="Base Maps">Base Maps</button>
+        <button class="filter-chip" data-filter="2026 Prep">2026 Prep</button>
+      </div>
+      <div class="popular-grid" id="popularGrid" role="list"></div>
+    </section>
+
+    <!-- BYOM -->
+    <section id="byomSection" class="module-section" hidden role="main">
+      <div class="byom-layout">
+        <div class="map-panel" id="byomMapPanel">
+          <div id="byomMap"></div>
+          <div class="map-overlay-controls">
+            <button class="map-ctrl-btn" id="resetView" title="Reset view">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button class="map-ctrl-btn" id="fullscreenMap" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="map-info-bar" id="mapInfoBar">
+            <span id="mapInfoText">Configure your map using the panel →</span>
+          </div>
+        </div>
+        <div class="options-panel" id="optionsPanel">
+          <div class="options-header">
+            <div class="builder-title">
+              <h2>Map Builder</h2>
+              <span class="step-label" id="stepLabel">Step 1 of 7</span>
+            </div>
+            <div class="step-dots" id="stepDots"></div>
+          </div>
+          <div class="step-progress" id="stepProgress">
+            <div class="step-progress-fill" id="stepProgressFill"></div>
+          </div>
+          <div class="options-body" id="optionsBody"></div>
+          <div class="options-footer">
+            <button class="btn-ghost" id="prevStep" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+            <button class="btn-primary" id="nextStep">
+              Next
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY MAPS -->
+    <section id="mymapsSection" class="module-section" hidden role="main">
+      <div class="module-header">
+        <div class="module-title-block">
+          <h1 class="module-title">My Maps <span class="title-count" id="myMapsCount"></span></h1>
+          <p class="module-desc">Your exported maps — last 10 saved locally. Download anytime.</p>
+        </div>
+        <button class="btn-ghost btn-sm" id="clearAllMapsBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Clear All
+        </button>
+      </div>
+      <div class="mymaps-empty" id="myMapsEmpty" hidden>
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <p class="empty-title">No saved maps yet</p>
+        <p class="empty-sub">Build and export a map to see it here</p>
+        <button class="btn-primary btn-sm" id="goToBuilderBtn">Start Building →</button>
+      </div>
+      <div class="my-maps-grid" id="myMapsGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- ── Popular Preview Modal ── -->
+  <div class="overlay" id="previewOverlay">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <h3 id="previewMapTitle">Map Preview</h3>
+        <button class="btn-icon modal-close" id="closePreview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="previewMapContainer" class="preview-map-container"></div>
+      <div class="preview-meta" id="previewMeta"></div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="closePreviewBtn">Close</button>
+        <button class="btn-primary" id="downloadPreviewBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Map
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Export Modal ── -->
+  <div class="overlay" id="exportOverlay">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3>Export Map</h3>
+        <button class="btn-icon modal-close" id="closeExport">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="exportTitle">Map Title</label>
+          <input type="text" id="exportTitle" class="form-input" placeholder="Enter a title for your map…" maxlength="80"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="exportFormat">Format</label>
+            <select id="exportFormat" class="form-select">
+              <option value="png">PNG (lossless)</option>
+              <option value="jpeg">JPEG (smaller)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="exportVisibility">Visibility</label>
+            <select id="exportVisibility" class="form-select">
+              <option value="public">Public — add to Popular</option>
+              <option value="private" selected>Private — My Maps only</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Layout</label>
+          <div class="checkbox-row">
+            <label class="checkbox-option"><input type="checkbox" id="inclTitle" checked/><span>Title</span></label>
+            <label class="checkbox-option"><input type="checkbox" id="inclLegend" checked/><span>Legend</span></label>
+            <label class="checkbox-option"><input type="checkbox" id="inclAttrib"/><span>Attribution</span></label>
+          </div>
+        </div>
+        <div class="export-info">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Saved locally to My Maps — max 10 exports, oldest removed automatically.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancelExportBtn">Cancel</button>
+        <button class="btn-primary" id="confirmExportBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export &amp; Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Delete Confirm Modal ── -->
+  <div class="overlay" id="deleteConfirmOverlay">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Delete Map</h3>
+      </div>
+      <div class="modal-body">
+        <p id="deleteConfirmMsg">Are you sure you want to delete this map?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="deleteConfirmCancelBtn">Cancel</button>
+        <button class="btn-danger" id="deleteConfirmOkBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Image Preview Modal (My Maps) ── -->
+  <div class="overlay overlay-dark" id="imagePreviewOverlay">
+    <button class="image-preview-close btn-icon" id="imagePreviewClose">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="image-preview-wrapper">
+      <p class="image-preview-title" id="imagePreviewTitle"></p>
+      <img id="imagePreviewImg" src="" alt="Map preview" class="image-preview-img"/>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WPuM=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <script src="data/election-data.js"></script>
+  <script src="js/map-core.js"></script>
+  <script src="js/data-manager.js"></script>
+  <script src="js/export-engine.js"></script>
+  <script src="js/popular.js"></script>
+  <script src="js/byom.js"></script>
+  <script src="js/mymaps.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
